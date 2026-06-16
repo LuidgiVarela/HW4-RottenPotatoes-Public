@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
-  resources :movies
+  resources :movies do
+    member do
+      get :find_by_same_director
+    end
+  end
   root "movies#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

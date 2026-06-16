@@ -1,0 +1,33 @@
+<% content_for :title, "Movies Directed by #{@movie.director}" %>
+
+<div class="page-header">
+  <div>
+    <p class="eyebrow">RottenPotatoes</p>
+    <h1>Movies Directed by <%= @movie.director %></h1>
+  </div>
+
+  <%= link_to "Voltar", movie_path(@movie), class: "btn btn-secondary" %>
+</div>
+
+<table class="table movie-table">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Classificação</th>
+      <th>Data de lançamento</th>
+      <th>Diretor</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @movies.each do |movie| %>
+      <tr>
+        <td><%= link_to movie.title, movie, class: "movie-title" %></td>
+        <td><span class="badge"><%= movie.rating.presence || "N/A" %></span></td>
+        <td><%= movie.release_date&.strftime("%d/%m/%Y") || "Sem data" %></td>
+        <td><%= movie.director.presence || "Sem diretor informado" %></td>
+        <td><%= truncate(movie.description, length: 90) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

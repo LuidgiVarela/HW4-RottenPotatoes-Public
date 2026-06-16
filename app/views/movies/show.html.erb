@@ -13,6 +13,7 @@
 
     <div class="button-row">
       <%= link_to "Voltar", movies_path, class: "btn btn-secondary" %>
+      <%= link_to "Find Movies With Same Director", find_by_same_director_movie_path(@movie), class: "btn btn-secondary" %>
       <%= link_to "Editar", edit_movie_path(@movie), class: "btn btn-primary" %>
     </div>
   </div>
@@ -26,6 +27,11 @@
     <div>
       <dt>Data de lançamento</dt>
       <dd><%= @movie.release_date&.strftime("%d/%m/%Y") || "Sem data" %></dd>
+    </div>
+
+    <div>
+      <dt>Diretor</dt>
+      <dd><%= @movie.director.presence || "Sem diretor informado" %></dd>
     </div>
 
     <div>

@@ -10,10 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_29_121649) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_120000) do
   create_table "movies", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
+    t.string "director"
     t.string "rating"
     t.date "release_date"
     t.string "title"

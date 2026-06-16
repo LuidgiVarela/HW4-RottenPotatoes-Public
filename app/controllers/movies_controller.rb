@@ -1,5 +1,5 @@
 class MoviesController < ApplicationController
-  before_action :set_movie, only: %i[ show edit update destroy ]
+  before_action :set_movie, only: %i[ show edit update destroy find_by_same_director ]
 
   # GET /movies or /movies.json
   def index
@@ -27,6 +27,15 @@ class MoviesController < ApplicationController
 
   # GET /movies/1 or /movies/1.json
   def show
+  end
+
+  def find_by_same_director
+    if @movie.director.blank?
+      redirect_to movies_path, notice: "'#{@movie.title}' has no director info"
+      return
+    end
+
+    @movies = Movie.with_same_director_as(@movie)
   end
 
   # GET /movies/new
@@ -84,6 +93,6 @@ class MoviesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def movie_params
-      params.expect(movie: [ :title, :rating, :release_date, :description ])
+      params.expect(movie: [ :title, :rating, :release_date, :description, :director ])
     end
 end
